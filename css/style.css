@@ -1,0 +1,225 @@
+/* 栖光 · 家庭陪伴硬件系统 — 产品说明页
+   Apple 风格：图为主，字为辅，大留白，每屏一句话。 */
+
+:root {
+  --paper: #f5f0e8;
+  --ink: #1f1b17;          /* 主标题近黑 */
+  --ink-soft: #6b6259;     /* 副文案灰 */
+  --ink-faint: #9a9084;    /* 脚注 */
+  --link: #4a6a80;         /* 雾蓝链接 */
+  --link-hover: #35505f;
+  --wood: #a67c52;
+  --wood-deep: #7c5c3c;
+  --line: rgba(0,0,0,0.08);
+
+  --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- 导航 ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(245,240,232,0.8);
+  backdrop-filter: saturate(1.1) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.brand { font-size: 19px; font-weight: 600; letter-spacing: 0.16em; }
+.nav-links { display: flex; gap: 26px; font-size: 13px; color: var(--ink-soft); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links .cta { color: var(--link); }
+
+/* ---------- 文字链接（Apple 式 “ › ”） ---------- */
+.tlink {
+  color: var(--link);
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.tlink::after { content: "›"; font-size: 20px; line-height: 1; transition: transform 0.25s var(--ease); }
+.tlink:hover { color: var(--link-hover); }
+.tlink:hover::after { transform: translateX(3px); }
+
+/* ---------- 药丸按钮（仅最终 CTA） ---------- */
+.btn {
+  display: inline-flex; align-items: center;
+  padding: 13px 30px; border-radius: 999px;
+  font-size: 16px; font-weight: 500; cursor: pointer;
+  background: var(--wood); color: #fff;
+  transition: background 0.25s, transform 0.25s var(--ease);
+}
+.btn:hover { background: var(--wood-deep); transform: translateY(-1px); }
+
+/* ---------- 通用“一屏” ---------- */
+.moment {
+  padding: 96px 0 40px;
+  text-align: center;
+}
+.moment .eyebrow {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--wood-deep); margin: 0 0 14px;
+}
+.moment h2 {
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 600; line-height: 1.14; letter-spacing: 0.005em;
+  margin: 0 0 16px;
+}
+.moment p.sub {
+  font-size: clamp(17px, 2.2vw, 22px);
+  color: var(--ink-soft);
+  max-width: 620px; margin: 0 auto 22px; line-height: 1.5;
+}
+.moment .links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+.moment .shot {
+  margin: 40px auto 0;
+  max-width: 1000px; width: 100%;
+}
+.moment .shot img { width: 100%; height: auto; }
+.moment .foot { font-size: 13px; color: var(--ink-faint); margin: 20px 0 0; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 84px 0 0; text-align: center; }
+.hero .name {
+  font-size: clamp(52px, 11vw, 108px);
+  font-weight: 600; letter-spacing: 0.02em; line-height: 1;
+  margin: 0 0 18px;
+}
+.hero .tagline {
+  font-size: clamp(20px, 3.4vw, 32px);
+  color: var(--ink-soft); font-weight: 400;
+  margin: 0 0 20px;
+}
+.hero .links { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.hero .note { font-size: 13px; color: var(--ink-faint); margin: 14px 0 0; }
+.hero .shot { max-width: 1120px; margin: 26px auto 0; }
+.hero .shot img { width: 100%; }
+
+/* ---------- 纯文字宣言屏（深色） ---------- */
+.statement {
+  background: #1c1916; color: #f3ede4;
+  text-align: center; padding: 128px 0;
+}
+.statement h2 {
+  font-size: clamp(30px, 5.4vw, 56px);
+  font-weight: 600; line-height: 1.16; margin: 0 auto 18px; max-width: 900px;
+}
+.statement p { font-size: clamp(17px, 2.2vw, 22px); color: #c8bfb2; margin: 0 auto 26px; max-width: 600px; }
+.statement .tlink { color: #d7b98f; }
+.statement .tlink:hover { color: #e9d3b2; }
+
+/* ---------- 能力范围（大数字） ---------- */
+.spec { text-align: center; padding: 118px 0; }
+.spec h2 { font-size: clamp(28px, 4.6vw, 46px); font-weight: 600; margin: 0 0 56px; }
+.spec-nums { display: flex; justify-content: center; gap: clamp(40px, 9vw, 120px); flex-wrap: wrap; }
+.spec-num .n {
+  font-size: clamp(48px, 9vw, 88px); font-weight: 600; line-height: 1;
+  letter-spacing: -0.01em;
+}
+.spec-num .n small { font-size: 0.34em; font-weight: 500; margin-left: 4px; color: var(--ink-soft); }
+.spec-num.see .n { color: var(--link); }
+.spec-num.feel .n { color: var(--wood); }
+.spec-num .cap { font-size: 17px; color: var(--ink-soft); margin-top: 14px; }
+.spec .foot { font-size: 13px; color: var(--ink-faint); margin-top: 50px; }
+
+/* ---------- 案例入口（深色 + 图） ---------- */
+.case { background: #1c1916; color: #f3ede4; text-align: center; padding: 110px 0 60px; }
+.case .eyebrow { color: #d7b98f; }
+.case h2 { color: #fbf6ef; }
+.case p.sub { color: #c8bfb2; }
+.case .tlink { color: #d7b98f; }
+.case .tlink:hover { color: #e9d3b2; }
+
+/* ---------- 页脚 ---------- */
+footer { border-top: 1px solid var(--line); padding: 44px 0; background: var(--paper); }
+.foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 24px; font-size: 13px; color: var(--ink-soft); flex-wrap: wrap; }
+.foot-links a:hover { color: var(--ink); }
+.foot-note { font-size: 12px; color: var(--ink-faint); line-height: 1.7; margin: 22px 0 0; max-width: 760px; }
+
+/* ---------- 内页（案例 / 信任） ---------- */
+.page-hero { text-align: center; padding: 110px 0 20px; }
+.page-hero .back { font-size: 13px; color: var(--link); display: inline-block; margin-bottom: 22px; }
+.page-hero .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.14em; color: var(--wood-deep); margin: 0 0 14px; }
+.page-hero h1 { font-size: clamp(30px, 5.4vw, 52px); font-weight: 600; line-height: 1.15; margin: 0 0 16px; }
+.page-hero p { font-size: clamp(17px, 2.2vw, 21px); color: var(--ink-soft); max-width: 640px; margin: 0 auto; line-height: 1.5; }
+
+/* 案例章节：图 + 短句 */
+.chapter { text-align: center; padding: 80px 0 40px; }
+.chapter .idx { font-size: 13px; letter-spacing: 0.16em; color: var(--wood); font-weight: 600; }
+.chapter h3 { font-size: clamp(26px, 4vw, 40px); font-weight: 600; margin: 12px 0 14px; }
+.chapter p { font-size: clamp(16px, 2.1vw, 20px); color: var(--ink-soft); max-width: 560px; margin: 0 auto; }
+.chapter .shot { max-width: 760px; margin: 34px auto 0; }
+
+/* 风险卡（滚动出现） */
+.risk { background: #1c1916; color: #f3ede4; text-align: center; padding: 110px 0; }
+.risk h2 { font-size: clamp(28px, 4.6vw, 44px); font-weight: 600; margin: 0 0 12px; color: #fbf6ef; }
+.risk .intro { color: #c8bfb2; max-width: 560px; margin: 0 auto 50px; font-size: 18px; }
+.risk-cards { display: flex; gap: 24px; justify-content: center; max-width: 720px; margin: 0 auto; flex-wrap: wrap; }
+.risk-card {
+  flex: 1 1 300px; max-width: 340px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px; padding: 38px 30px;
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.risk-card.in { opacity: 1; transform: none; }
+.risk-card.right { transition-delay: 0.12s; }
+.risk-card .t { font-size: 15px; color: #d7b98f; margin: 0 0 18px; }
+.risk-card .rate { font-size: 58px; font-weight: 600; margin: 0 0 4px; line-height: 1; }
+.risk-card .rate small { font-size: 15px; font-weight: 400; margin-left: 4px; color: #c8bfb2; }
+.risk-card.left .rate { color: #9db4c4; }
+.risk-card.right .rate { color: #d7a97e; }
+.risk-card .d { font-size: 14px; color: #c8bfb2; margin: 6px 0 0; }
+.risk .explain { max-width: 620px; margin: 42px auto 0; font-size: 13px; color: #8f8578; line-height: 1.7; }
+
+/* 信任条目 */
+.trust-block { text-align: center; padding: 64px 0; border-bottom: 1px solid var(--line); }
+.trust-block h3 { font-size: clamp(24px, 3.6vw, 36px); font-weight: 600; margin: 0 0 16px; }
+.trust-block p { font-size: clamp(16px, 2vw, 20px); color: var(--ink-soft); max-width: 620px; margin: 0 auto; line-height: 1.55; }
+.trust-block .shot { max-width: 720px; margin: 32px auto 0; }
+
+/* FAQ */
+.faq { padding: 90px 0; }
+.faq h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 600; text-align: center; margin: 0 0 40px; }
+.faq-wrap { max-width: 780px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%; text-align: left; background: transparent; border: 0;
+  font-family: var(--sans); font-size: 19px; font-weight: 500; color: var(--ink);
+  padding: 24px 40px 24px 0; cursor: pointer; position: relative;
+}
+.faq-q::after {
+  content: "+"; position: absolute; right: 4px; top: 22px;
+  font-size: 24px; color: var(--wood); transition: transform 0.3s var(--ease);
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
+.faq-a p { margin: 0; padding: 0 0 24px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+
+/* 滚动淡入 */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+  .moment { padding: 68px 0 24px; }
+  .statement, .spec, .risk { padding: 84px 0; }
+  .nav-links a:not(.cta) { display: none; }
+  .spec-nums { gap: 44px; }
+}
